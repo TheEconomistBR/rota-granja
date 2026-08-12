@@ -92,7 +92,7 @@ async function calculateRoute(){
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),20000);
   try{
-    const res=await fetch("./api/route",{
+    const res=await fetch("/api/route",{
       method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify({points:points.map(({lat,lng})=>({lat,lng}))}),
