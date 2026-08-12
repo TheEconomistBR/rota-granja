@@ -1,0 +1,13 @@
+{
+  "name": "Rota Granja",
+  "short_name": "Rota Granja",
+  "description": "Planejamento de rotas entre a Base Itapiranga e as granjas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#0b3d2c",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
