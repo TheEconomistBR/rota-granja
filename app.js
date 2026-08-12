@@ -63,6 +63,11 @@ function removeFarm(index) { state.route.splice(index,1);resetSummary();renderRo
 function resetSummary() {
   $("#totalKm").innerHTML="— <small>km</small>";
   $("#totalTime").textContent="—";
+  $("#summaryCard").classList.remove("is-calculated");
+  $("#summaryCard").classList.toggle("is-empty",!state.route.length);
+  $("#summaryCard").classList.toggle("is-pending",!!state.route.length);
+  $("#summaryTitle").textContent=state.route.length?"Pronto para calcular":"Aguardando roteiro";
+  $("#summaryStatusIcon").textContent=state.route.length?"↻":"i";
   $("#summaryNote").textContent=state.route.length
     ? "Roteiro alterado. Calcule novamente para atualizar o resumo."
     : "Adicione as granjas e calcule sua rota.";
@@ -135,11 +140,11 @@ async function calculateRoute(){
   }
   finally{clearTimeout(timeout);button.disabled=false;button.querySelector("span").textContent="RECALCULAR ROTA";$("#mapTruck").classList.remove("active");}
 }
-function showResult(km,seconds,maxAccessOffset,legs,points){const mins=Math.round(seconds/60),time=mins>=60?`${Math.floor(mins/60)}h ${mins%60}min`:`${mins} min`;$("#totalKm").innerHTML=`${km.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})} <small>km</small>`;$("#totalTime").textContent=time;$("#summaryNote").textContent=maxAccessOffset>300?`Rota confirmada. Atenção: há até ${Math.round(maxAccessOffset)} m de acesso interno entre uma coordenada e a via mapeada.`:"Rota rodoviária confirmada, incluindo todos os trechos e o retorno à base.";renderLegs(legs,points);$("#summaryCard").scrollIntoView({behavior:"smooth",block:"nearest"});}
+function showResult(km,seconds,maxAccessOffset,legs,points){const mins=Math.round(seconds/60),time=mins>=60?`${Math.floor(mins/60)}h ${mins%60}min`:`${mins} min`;$("#totalKm").innerHTML=`${km.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})} <small>km</small>`;$("#totalTime").textContent=time;$("#summaryCard").classList.remove("is-empty","is-pending");$("#summaryCard").classList.add("is-calculated");$("#summaryTitle").textContent="Rota calculada";$("#summaryStatusIcon").textContent="✓";$("#summaryNote").textContent=maxAccessOffset>300?`Trajeto confirmado. Um dos acessos internos possui aproximadamente ${Math.round(maxAccessOffset)} m fora da via mapeada.`:"Trajeto rodoviário confirmado, incluindo a saída e o retorno à Base Itapiranga.";renderLegs(legs,points);$("#summaryCard").scrollIntoView({behavior:"smooth",block:"nearest"});}
 
 function googleMapsUrl(origin,destination){const params=new URLSearchParams({api:"1",origin:`${origin.lat},${origin.lng}`,destination:`${destination.lat},${destination.lng}`,travelmode:"driving"});return `https://www.google.com/maps/dir/?${params}`;}
 function renderLegs(legs,points){
-  $("#legsList").innerHTML=`<div class="legs-title"><span>QUILOMETRAGEM POR TRECHO</span><b>${legs.length} trechos</b></div>`+legs.map((leg,index)=>`<div class="leg-row"><span class="leg-index">${index+1}</span><div><strong>${points[index].name} <i>→</i> ${points[index+1].name}</strong><small>${(leg.distance/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})} km</small></div><a href="${googleMapsUrl(points[index],points[index+1])}" target="_blank" rel="noopener" title="Abrir trecho no Google Maps" aria-label="Abrir ${points[index].name} até ${points[index+1].name} no Google Maps"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6H5V6h6"/></svg><span>Maps</span></a></div>`).join("");
+  $("#legsList").innerHTML=`<details><summary><span>Ver quilometragem por trecho</span><b>${legs.length} trechos</b></summary><div class="legs-content">`+legs.map((leg,index)=>`<div class="leg-row"><span class="leg-index">${index+1}</span><div><strong>${points[index].name} <i>→</i> ${points[index+1].name}</strong><small>${(leg.distance/1000).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})} km</small></div><a href="${googleMapsUrl(points[index],points[index+1])}" target="_blank" rel="noopener" title="Abrir trecho no Google Maps" aria-label="Abrir ${points[index].name} até ${points[index+1].name} no Google Maps"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6H5V6h6"/></svg><span>Maps</span></a></div>`).join("")+`</div></details>`;
 }
 
 function loadSavedRoutes(){try{state.savedRoutes=JSON.parse(localStorage.getItem("rotaGranjaSaved")||"[]")}catch{state.savedRoutes=[]}renderSavedRoutes();}

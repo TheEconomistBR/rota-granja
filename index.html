@@ -99,14 +99,17 @@
             <span class="map-hint">Selecione as paradas para visualizar a rota</span>
           </div>
           <button class="fit-button" id="fitButton" title="Centralizar mapa" aria-label="Centralizar mapa"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg></button>
-          <div class="summary-card" id="summaryCard">
-            <div class="summary-header"><span>RESUMO DA ROTA</span><span class="round-trip">↻ IDA E VOLTA</span></div>
-            <div class="summary-main">
-              <div><span>DISTÂNCIA TOTAL</span><strong id="totalKm">— <small>km</small></strong></div>
-              <div><span>PARADAS</span><strong id="totalStops">0</strong></div>
-              <div><span>TEMPO ESTIMADO</span><strong id="totalTime">—</strong></div>
+          <div class="summary-card is-empty" id="summaryCard">
+            <div class="summary-header">
+              <div class="summary-heading"><span>RESUMO DA ROTA</span><strong id="summaryTitle">Aguardando roteiro</strong></div>
+              <span class="round-trip">↻ IDA E VOLTA</span>
             </div>
-            <p id="summaryNote">Adicione as granjas e calcule sua rota.</p>
+            <div class="summary-main">
+              <div class="summary-metric primary-metric"><span>DISTÂNCIA TOTAL</span><strong id="totalKm">— <small>km</small></strong></div>
+              <div class="summary-metric"><span>PARADAS</span><strong id="totalStops">0</strong><small>granjas</small></div>
+              <div class="summary-metric"><span>TEMPO ESTIMADO</span><strong id="totalTime">—</strong><small>em deslocamento</small></div>
+            </div>
+            <div class="summary-message"><span id="summaryStatusIcon">i</span><p id="summaryNote">Adicione as granjas e calcule sua rota.</p></div>
             <div class="legs-list" id="legsList"></div>
           </div>
         </section>
